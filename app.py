@@ -151,7 +151,13 @@ if st.button("Generate Quiz"):
     if not topic:
         st.error("Please enter a topic!")
     elif not os.getenv("GROQ_API_KEY"):
-        st.error("GROQ_API_KEY not found in .env file!")
+        st.error("⚠️ GROQ_API_KEY not found in .env file!")
+        st.markdown("""
+        **To fix this:**
+        1. Copy `.env.example` to `.env`: `copy .env.example .env`
+        2. Edit `.env` and add your Groq API key
+        3. Get your free API key from [console.groq.com](https://console.groq.com/keys)
+        """)
     else:
         with st.spinner("Generating quiz with AI..."):
             questions = generate_quiz_with_groq(topic, num_questions, difficulty)

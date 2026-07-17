@@ -48,11 +48,12 @@ pip install -r requirements.txt
 ```
 
 5. Set up your Groq API key:
-- Create a `.env` file in the project directory
-- Add your Groq API key:
+- Copy `.env.example` to `.env`:
+```bash
+copy .env.example .env
 ```
-GROQ_API_KEY=your_groq_api_key_here
-```
+- Edit the `.env` file and replace `your_groq_api_key_here` with your actual Groq API key
+- Get your free API key from [console.groq.com](https://console.groq.com/keys)
 
 ## Usage
 
